@@ -1,0 +1,86 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "idea.schema.json",
+  "title": "Marketplace subset of IdeaDefinition",
+  "type": "object",
+  "required": ["id", "placements", "icon", "order", "defaultLocale", "copy", "translations"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "$ref": "common.schema.json#/definitions/id" },
+    "placements": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "enum": ["ideas", "inspiration", "starters", "create"] }
+    },
+    "group": { "enum": ["getting-started", "projects", "daily"] },
+    "icon": {
+      "enum": [
+        "calendar",
+        "chat",
+        "file",
+        "check",
+        "shield",
+        "clock",
+        "ideas",
+        "globe",
+        "plus",
+        "plug-connection",
+        "memory",
+        "robot-companion",
+        "goals",
+        "binoculars",
+        "bell",
+        "checklist",
+        "progress-feed",
+        "folder"
+      ]
+    },
+    "order": { "type": "integer", "minimum": -9007199254740991, "maximum": 9007199254740991 },
+    "defaultLocale": { "$ref": "common.schema.json#/definitions/locale" },
+    "copy": { "$ref": "#/definitions/copy" },
+    "translations": {
+      "type": "object",
+      "propertyNames": { "$ref": "common.schema.json#/definitions/locale" },
+      "minProperties": 1,
+      "maxProperties": 1,
+      "additionalProperties": { "$ref": "#/definitions/copy" }
+    },
+    "action": {
+      "type": "object",
+      "required": ["kind", "target"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "const": "navigate" },
+        "target": { "const": "connections" }
+      }
+    },
+    "form": { "enum": ["goal", "github-pr-review"] }
+  },
+  "not": { "properties": { "action": true, "form": true }, "required": ["action", "form"] },
+  "definitions": {
+    "text": { "type": "string", "maxLength": 2000, "pattern": "\\S" },
+    "copy": {
+      "type": "object",
+      "required": ["title", "description"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "$ref": "#/definitions/text" },
+        "description": { "$ref": "#/definitions/text" },
+        "starterTitle": { "$ref": "#/definitions/text" },
+        "how": { "$ref": "#/definitions/text" },
+        "includes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": { "$ref": "#/definitions/text" }
+          }
+        }
+      }
+    }
+  }
+}

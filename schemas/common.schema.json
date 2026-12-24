@@ -1,0 +1,38 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "common.schema.json",
+  "definitions": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,63}$" },
+    "version": {
+      "type": "string",
+      "maxLength": 80,
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "name": { "type": "string", "maxLength": 100, "pattern": "\\S" },
+    "description": { "type": "string", "maxLength": 1000, "pattern": "\\S" },
+    "locale": { "enum": ["zh-CN", "en"] },
+    "localization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["defaultLocale", "translations"],
+      "properties": {
+        "defaultLocale": { "$ref": "#/definitions/locale" },
+        "translations": {
+          "type": "object",
+          "propertyNames": { "$ref": "#/definitions/locale" },
+          "minProperties": 1,
+          "maxProperties": 1,
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "description"],
+            "properties": {
+              "name": { "$ref": "#/definitions/name" },
+              "description": { "$ref": "#/definitions/description" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

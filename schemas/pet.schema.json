@@ -1,0 +1,150 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "pet.schema.json",
+  "title": "Marketplace subset of PetPluginManifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "kind",
+    "version",
+    "contractVersion",
+    "implementation",
+    "name",
+    "description",
+    "localization",
+    "pet"
+  ],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/definitions/id" },
+    "kind": { "const": "pet" },
+    "version": { "$ref": "common.schema.json#/definitions/version" },
+    "contractVersion": { "const": 1 },
+    "implementation": { "const": "implemented" },
+    "name": { "$ref": "common.schema.json#/definitions/name" },
+    "description": { "$ref": "common.schema.json#/definitions/description" },
+    "localization": { "$ref": "common.schema.json#/definitions/localization" },
+    "pet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "renderer",
+        "atlas",
+        "columns",
+        "rows",
+        "frameWidth",
+        "frameHeight",
+        "posterFrame",
+        "clips"
+      ],
+      "properties": {
+        "schemaVersion": { "enum": [1, 2] },
+        "renderer": { "const": "sprite-sheet" },
+        "atlas": { "$ref": "#/definitions/path" },
+        "columns": { "$ref": "#/definitions/size" },
+        "rows": { "$ref": "#/definitions/size" },
+        "frameWidth": { "type": "integer", "minimum": 1, "maximum": 4096 },
+        "frameHeight": { "type": "integer", "minimum": 1, "maximum": 4096 },
+        "posterFrame": { "$ref": "#/definitions/frame" },
+        "lookDirections": {
+          "type": "array",
+          "minItems": 16,
+          "maxItems": 16,
+          "items": { "$ref": "#/definitions/frame" }
+        },
+        "lookForward": {
+          "anyOf": [
+            { "$ref": "#/definitions/frame" },
+            { "type": "string", "pattern": "^assets/[a-zA-Z0-9_-]+\\.(png|gif)$", "maxLength": 200 }
+          ]
+        },
+        "sheets": {
+          "type": "array",
+          "maxItems": 31,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["atlas", "columns", "rows"],
+            "properties": {
+              "atlas": { "$ref": "#/definitions/path" },
+              "columns": { "$ref": "#/definitions/size" },
+              "rows": { "$ref": "#/definitions/size" }
+            }
+          }
+        },
+        "clips": {
+          "type": "object",
+          "required": [
+            "idle",
+            "working",
+            "waiting",
+            "failed",
+            "review",
+            "greet",
+            "dragLeft",
+            "dragRight"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "idle": { "$ref": "#/definitions/motion" },
+            "working": { "$ref": "#/definitions/motion" },
+            "waiting": { "$ref": "#/definitions/motion" },
+            "failed": { "$ref": "#/definitions/motion" },
+            "review": { "$ref": "#/definitions/motion" },
+            "greet": { "$ref": "#/definitions/motion" },
+            "dragLeft": { "$ref": "#/definitions/motion" },
+            "dragRight": { "$ref": "#/definitions/motion" },
+            "sleeping": { "$ref": "#/definitions/motion" }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "path": {
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^assets/[a-zA-Z0-9_-]+\\.(png|svg|gif)$"
+    },
+    "size": { "type": "integer", "minimum": 1, "maximum": 256 },
+    "frame": { "type": "integer", "minimum": 0, "maximum": 255 },
+    "frames": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": { "$ref": "#/definitions/frame" }
+    },
+    "durations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": { "type": "integer", "minimum": 16, "maximum": 2000 }
+    },
+    "motion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["frames", "durationsMs"],
+      "properties": {
+        "atlas": { "$ref": "#/definitions/path" },
+        "frames": { "$ref": "#/definitions/frames" },
+        "durationsMs": { "$ref": "#/definitions/durations" },
+        "selection": { "anyOf": [{ "const": "random" }, { "type": "integer", "minimum": 0 }] },
+        "variants": {
+          "type": "array",
+          "maxItems": 63,
+          "items": {
+            "type": "object",
+            "required": ["frames", "durationsMs"],
+            "additionalProperties": false,
+            "properties": {
+              "atlas": { "$ref": "#/definitions/path" },
+              "frames": { "$ref": "#/definitions/frames" },
+              "durationsMs": { "$ref": "#/definitions/durations" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

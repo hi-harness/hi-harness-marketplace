@@ -1,0 +1,77 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "plugin.schema.json",
+  "title": "Reviewed npm plugin release",
+  "type": "object",
+  "required": [
+    "id",
+    "kind",
+    "packageName",
+    "version",
+    "name",
+    "description",
+    "localization",
+    "permissions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "$ref": "common.schema.json#/definitions/id" },
+    "kind": { "enum": ["extension", "channel"] },
+    "packageName": {
+      "type": "string",
+      "maxLength": 214,
+      "pattern": "^(@[a-z0-9][a-z0-9._-]*/)?[a-z0-9][a-z0-9._-]*$",
+      "not": { "enum": ["node_modules", "favicon.ico"] }
+    },
+    "version": { "$ref": "common.schema.json#/definitions/version" },
+    "name": { "$ref": "common.schema.json#/definitions/name" },
+    "description": { "$ref": "common.schema.json#/definitions/description" },
+    "localization": { "$ref": "common.schema.json#/definitions/localization" },
+    "runtimeApi": { "type": "string", "maxLength": 256, "pattern": "\\S" },
+    "permissions": {
+      "type": "array",
+      "uniqueItems": true,
+      "maxItems": 32,
+      "items": {
+        "anyOf": [
+          {
+            "enum": [
+              "http:register",
+              "tools:register",
+              "storage:read",
+              "storage:write",
+              "prompt:transform",
+              "hooks:listen",
+              "channel:register",
+              "channels:invoke",
+              "channels:deliver",
+              "channels:manage",
+              "events:read",
+              "secrets:manage"
+            ]
+          },
+          {
+            "type": "string",
+            "pattern": "^storage:intercept:[a-z][a-z0-9_-]{0,79}$",
+            "not": { "const": "storage:intercept:plugin_registry_v1" }
+          }
+        ]
+      }
+    }
+  },
+  "if": { "properties": { "kind": { "const": "channel" } } },
+  "then": {
+    "properties": {
+      "permissions": {
+        "type": "array",
+        "contains": { "const": "channel:register" },
+        "items": { "enum": ["channel:register", "http:register", "secrets:manage"] }
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "permissions": { "type": "array", "not": { "contains": { "const": "channel:register" } } }
+    }
+  }
+}
