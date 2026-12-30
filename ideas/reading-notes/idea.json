@@ -1,0 +1,20 @@
+{
+  "id": "reading-notes",
+  "placements": [
+    "ideas"
+  ],
+  "group": "daily",
+  "icon": "file",
+  "order": 225,
+  "defaultLocale": "en",
+  "copy": {
+    "title": "Reading notes",
+    "description": "Turn a passage into three takeaways and one open question."
+  },
+  "translations": {
+    "zh-CN": {
+      "title": "读书笔记",
+      "description": "从一段文字中提炼三个要点和一个待思考的问题。"
+    }
+  }
+}

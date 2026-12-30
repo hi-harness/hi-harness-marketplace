@@ -1,0 +1,20 @@
+{
+  "id": "weekly-report",
+  "placements": [
+    "ideas"
+  ],
+  "group": "daily",
+  "icon": "progress-feed",
+  "order": 220,
+  "defaultLocale": "en",
+  "copy": {
+    "title": "Weekly report",
+    "description": "Choose sources and a schedule for a weekly report draft."
+  },
+  "translations": {
+    "zh-CN": {
+      "title": "周报",
+      "description": "选择工作资料和出稿时间，定期整理周报草稿。"
+    }
+  }
+}

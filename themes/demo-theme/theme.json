@@ -1,0 +1,41 @@
+{
+  "kind": "theme",
+  "id": "demo-theme",
+  "version": "1.0.0",
+  "contractVersion": 1,
+  "name": "Sprout sky",
+  "localization": {
+    "defaultLocale": "en",
+    "translations": {
+      "zh-CN": {
+        "name": "新芽晴空"
+      }
+    }
+  },
+  "light": {
+    "colors": {
+      "background": "#F8FBFF",
+      "foreground": "#172C42",
+      "sidebar": "#E7F0FB",
+      "accent": "#1856A3",
+      "userBubble": "#D1E6FF"
+    }
+  },
+  "dark": {
+    "colors": {
+      "background": "#111D2D",
+      "foreground": "#DAEBFF",
+      "sidebar": "#142840",
+      "accent": "#89BEFF",
+      "userBubble": "#224373"
+    }
+  },
+  "preview": "assets/hi.png",
+  "decorations": {
+    "chatBottomRight": {
+      "image": "assets/hi.png",
+      "width": 112,
+      "opacity": 0.88
+    }
+  }
+}

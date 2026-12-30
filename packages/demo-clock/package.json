@@ -1,0 +1,50 @@
+{
+  "name": "@justfeng/hh-demo-clock",
+  "version": "1.2.3",
+  "private": false,
+  "type": "module",
+  "description": "Display the Runtime clock in UTC.",
+  "author": "Community",
+  "files": [
+    "src/index.js",
+    "ui"
+  ],
+  "hhPlugin": {
+    "kind": "extension",
+    "entry": "src/index.js",
+    "export": "default",
+    "runtimeApi": "^1.1.0",
+    "permissions": [
+      "http:register"
+    ],
+    "ui": {
+      "contractVersion": 1,
+      "defaultLocale": "en",
+      "entries": {
+        "desktop": "index.js"
+      },
+      "files": [
+        {
+          "path": "index.js",
+          "sha256": "0c462efbe238be2dd71518a75a48061a7883e39744cb49f3724d240189c2ea2f"
+        }
+      ],
+      "contributions": [
+        {
+          "id": "clock",
+          "kind": "page",
+          "target": "app.navigation",
+          "mode": "append",
+          "label": "Runtime clock",
+          "labels": {
+            "zh-CN": "运行时时钟"
+          },
+          "icon": "puzzle"
+        }
+      ]
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

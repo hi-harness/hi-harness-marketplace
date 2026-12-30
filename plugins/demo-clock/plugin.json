@@ -1,0 +1,21 @@
+{
+  "id": "demo-clock",
+  "kind": "extension",
+  "packageName": "@justfeng/hh-demo-clock",
+  "version": "1.2.3",
+  "name": "Runtime clock",
+  "description": "Show the time on the connected Runtime in UTC.",
+  "localization": {
+    "defaultLocale": "en",
+    "translations": {
+      "zh-CN": {
+        "name": "运行时时钟",
+        "description": "以协调世界时显示所连接服务的时间。"
+      }
+    }
+  },
+  "runtimeApi": "^1.1.0",
+  "permissions": [
+    "http:register"
+  ]
+}

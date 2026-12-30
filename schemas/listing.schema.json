@@ -16,8 +16,18 @@
       "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 40 }
     },
     "version": {
-      "description": "Ideas only. Plugin and pet versions live in their manifests.",
+      "description": "Ideas only. Plugin, pet and theme versions live in their manifests.",
       "$ref": "common.schema.json#/definitions/version"
+    },
+    "descriptions": {
+      "description": "Themes only. The host theme manifest carries names but no base description.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en", "zh-CN"],
+      "properties": {
+        "en": { "$ref": "common.schema.json#/definitions/description" },
+        "zh-CN": { "$ref": "common.schema.json#/definitions/description" }
+      }
     }
   }
 }

@@ -1,0 +1,33 @@
+{
+  "kind": "theme",
+  "id": "sea-glass",
+  "version": "1.0.0",
+  "contractVersion": 1,
+  "name": "Sea glass",
+  "localization": {
+    "defaultLocale": "en",
+    "translations": {
+      "zh-CN": {
+        "name": "海玻璃"
+      }
+    }
+  },
+  "light": {
+    "colors": {
+      "background": "#F4FAF8",
+      "foreground": "#142F2C",
+      "sidebar": "#E2F3EF",
+      "accent": "#116D67",
+      "userBubble": "#CDEBE2"
+    }
+  },
+  "dark": {
+    "colors": {
+      "background": "#112623",
+      "foreground": "#D5F3EE",
+      "sidebar": "#16322D",
+      "accent": "#70D6C3",
+      "userBubble": "#20493F"
+    }
+  }
+}
