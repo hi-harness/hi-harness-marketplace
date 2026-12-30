@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "categories": {
+    "ideas": [
+      {
+        "id": "reading-notes",
+        "version": "1.0.0",
+        "author": "Community",
+        "license": "Apache-2.0",
+        "tags": [
+          "learning"
+        ],
+        "copy": {
+          "en": {
+            "title": "Reading notes",
+            "summary": "Turn a passage into three takeaways and one open question."
+          },
+          "zh-CN": {
+            "title": "读书笔记",
+            "summary": "从一段文字中提炼三个要点和一个待思考的问题。"
+          }
+        },
+        "files": [
+          {
+            "path": "ideas/reading-notes/idea.json",
+            "size": 436,
+            "sha256": "4905d14eb85255bfe22a64c1e5c7ed0d5d8da8bce2cc08db3c66d19a0f911090"
+          },
+          {
+            "path": "ideas/reading-notes/listing.json",
+            "size": 109,
+            "sha256": "d96cb816a080abd463ce23405c05a08e81383afa96b6cddfa4f1a42ac8f7f46a"
+          },
+          {
+            "path": "ideas/reading-notes/prompts/en.md",
+            "size": 184,
+            "sha256": "383697b4bb541438b3fef501593748bc24de7e62b4e9eb218aada0f98a024a73"
+          },
+          {
+            "path": "ideas/reading-notes/prompts/zh-CN.md",
+            "size": 181,
+            "sha256": "a7584f17c115a9554e74e5c8847e2ecbf3a7f6bc26df5bd4ee46dbe65b5bb015"
+          }
+        ]
+      },
+      {
+        "id": "weekly-report",
+        "version": "1.0.0",
+        "author": "Hi Harness contributors",
+        "license": "Apache-2.0",
+        "source": "https://github.com/hi-harness/hi-harness/blob/576d3445c3cfd90e621d2a6424af7451f549c298/apps/runtime-service/src/plugins/ideas.ts",
+        "tags": [
+          "work"
+        ],
+        "copy": {
+          "en": {
+            "title": "Weekly report",
+            "summary": "Choose sources and a schedule for a weekly report draft."
+          },
+          "zh-CN": {
+            "title": "周报",
+            "summary": "选择工作资料和出稿时间，定期整理周报草稿。"
+          }
+        },
+        "files": [
+          {
+            "path": "ideas/weekly-report/idea.json",
+            "size": 434,
+            "sha256": "e0ce8a2e6ea724b45687b2bd4b7815f6e7d6bac8de7c99099eff80e2a7093592"
+          },
+          {
+            "path": "ideas/weekly-report/listing.json",
+            "size": 263,
+            "sha256": "dda3792f97a63c488ee67b80ee8195e61a90b1d4169ac1efc08f5f0c34df99fc"
+          },
+          {
+            "path": "ideas/weekly-report/prompts/en.md",
+            "size": 370,
+            "sha256": "c3bf32b9b1679c02aa8e7d128d8d04f30cfd271283b7739665523bee83318fbc"
+          },
+          {
+            "path": "ideas/weekly-report/prompts/zh-CN.md",
+            "size": 397,
+            "sha256": "d6e062881959658dea4687f2a547be98db6d798b031336796e1a8f0468ad84ac"
+          }
+        ]
+      }
+    ],
+    "plugins": [
+      {
+        "id": "demo-clock",
+        "version": "1.2.3",
+        "author": "Community",
+        "license": "All rights reserved",
+        "source": "https://github.com/hi-harness/hi-harness-marketplace",
+        "tags": [
+          "utility"
+        ],
+        "copy": {
+          "en": {
+            "title": "Runtime clock",
+            "summary": "Show the time on the connected Runtime in UTC."
+          },
+          "zh-CN": {
+            "title": "运行时时钟",
+            "summary": "以协调世界时显示所连接服务的时间。"
+          }
+        },
+        "files": [
+          {
+            "path": "plugins/demo-clock/listing.json",
+            "size": 163,
+            "sha256": "20451b39823a4077e05a47b6683147dbe14acf69f44fe0decae6a0d2cb9891e8"
+          },
+          {
+            "path": "plugins/demo-clock/plugin.json",
+            "size": 495,
+            "sha256": "b5438522f782bc402375795504aac4cc6ca6555b3858d26727bf5142280352e0"
+          }
+        ]
+      }
+    ],
+    "pets": [
+      {
+        "id": "demo-pet",
+        "version": "1.0.0",
+        "author": "hi harness contributors",
+        "license": "Apache-2.0",
+        "source": "https://github.com/hi-harness/hi-harness/tree/576d3445c3cfd90e621d2a6424af7451f549c298/plugins/pets/hi",
+        "tags": [
+          "companion"
+        ],
+        "copy": {
+          "en": {
+            "title": "Hi, the sprout",
+            "summary": "A companion with a green sprout to keep you company at work and at rest."
+          },
+          "zh-CN": {
+            "title": "小嗨·新芽",
+            "summary": "头顶一株绿色新芽，陪你工作和休息。"
+          }
+        },
+        "files": [
+          {
+            "path": "pets/demo-pet/assets/dragLeft.png",
+            "size": 637007,
+            "sha256": "a056b32454628e6d5074f8e6e572a1dae0a83a47f4e2389c3c7a08af0c7fa013"
+          },
+          {
+            "path": "pets/demo-pet/assets/dragRight.png",
+            "size": 554210,
+            "sha256": "b4ac4cc89c0004a1f311d5db37ed9b05b918bcd1238c94e87b5bb19fd1f72748"
+          },
+          {
+            "path": "pets/demo-pet/assets/failed.png",
+            "size": 599985,
+            "sha256": "b326720a6f54ad2433fba72f8d1fc1942f22e0c366b9f29ea0ea3317fd64aeae"
+          },
+          {
+            "path": "pets/demo-pet/assets/gaze.png",
+            "size": 114168,
+            "sha256": "00e568d269c5360e270c137a5517796fb713565b0753e320f95ed9585b37d988"
+          },
+          {
+            "path": "pets/demo-pet/assets/greet.png",
+            "size": 544877,
+            "sha256": "1e751e225d086d089841e70abe9dec130d2e4642c755542eb43cfd565a6701f0"
+          },
+          {
+            "path": "pets/demo-pet/assets/idle.png",
+            "size": 374804,
+            "sha256": "a20e8067aedf58112a4f51c2f1212254ab62c7b9d0e677950dcd38ef28b7b12b"
+          },
+          {
+            "path": "pets/demo-pet/assets/review.png",
+            "size": 743843,
+            "sha256": "79c7104304b4bfca2c46928874860510e38d89ab446cd4ff154ca8016d018810"
+          },
+          {
+            "path": "pets/demo-pet/assets/sleeping.png",
+            "size": 1303565,
+            "sha256": "9dfbd6056d2a5f3ee1657fd71deb3deb97685cfdfb21a00321e059269a0aabc2"
+          },
+          {
+            "path": "pets/demo-pet/assets/waiting.png",
+            "size": 471799,
+            "sha256": "520d5665496d549926e0ad44238e9be031f5501642e022b044584f6eced921e9"
+          },
+          {
+            "path": "pets/demo-pet/assets/working.png",
+            "size": 361080,
+            "sha256": "ee9d57d8bb2a270a555bdfb38822ceeb14d95de22e66759d8fe46da1af4025e0"
+          },
+          {
+            "path": "pets/demo-pet/listing.json",
+            "size": 220,
+            "sha256": "ca6c61adb0450b69e7460f463bef644465ccf8ceb19a648db64218e382cba407"
+          },
+          {
+            "path": "pets/demo-pet/pet.json",
+            "size": 13442,
+            "sha256": "6d32df020a3bdc5b09a9982e1b4699dc336f2b0549abdf1691c13b5ff5a72cb7"
+          }
+        ]
+      }
+    ],
+    "themes": [
+      {
+        "id": "demo-theme",
+        "version": "1.0.0",
+        "author": "Community",
+        "license": "Apache-2.0",
+        "source": "https://github.com/hi-harness/hi-harness/blob/576d3445c3cfd90e621d2a6424af7451f549c298/website/assets/hi.png",
+        "tags": [
+          "illustrated"
+        ],
+        "copy": {
+          "en": {
+            "title": "Sprout sky",
+            "summary": "Cool blues with a waving Hi in the corner."
+          },
+          "zh-CN": {
+            "title": "新芽晴空",
+            "summary": "清爽的蓝色搭配角落里招手的小嗨。"
+          }
+        },
+        "files": [
+          {
+            "path": "themes/demo-theme/assets/hi.png",
+            "size": 42456,
+            "sha256": "52e311718cf296734d63a635863f6c6561542c0a96f3ed3f3ba36e383269b9c9"
+          },
+          {
+            "path": "themes/demo-theme/listing.json",
+            "size": 359,
+            "sha256": "441c7e5295a593eeae43b453055aa784a2963b08eea8d5278269c66f70387991"
+          },
+          {
+            "path": "themes/demo-theme/theme.json",
+            "size": 782,
+            "sha256": "509a28d523f0bad4677c3383072754de325f5c31ff032970d7760d3573603b7c"
+          }
+        ]
+      },
+      {
+        "id": "sea-glass",
+        "version": "1.0.0",
+        "author": "Community",
+        "license": "Apache-2.0",
+        "tags": [
+          "minimal"
+        ],
+        "copy": {
+          "en": {
+            "title": "Sea glass",
+            "summary": "Soft jade accents for light and dark conversations."
+          },
+          "zh-CN": {
+            "title": "海玻璃",
+            "summary": "用温和的青绿色点亮浅色和深色对话。"
+          }
+        },
+        "files": [
+          {
+            "path": "themes/sea-glass/listing.json",
+            "size": 243,
+            "sha256": "e259855002a1ccd26b6ef7220489a82dfa4bff52debe9ffffe8665b76ad2e0bc"
+          },
+          {
+            "path": "themes/sea-glass/theme.json",
+            "size": 618,
+            "sha256": "b7c5f4161ec8eb983c3cdf642eda98afd85adeb0a97aed68e92385aa9f26bff4"
+          }
+        ]
+      }
+    ]
+  }
+}

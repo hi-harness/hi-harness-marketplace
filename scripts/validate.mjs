@@ -7,7 +7,8 @@ import { zipSync } from 'fflate';
 
 const ajv = new Ajv({ strict: true, ownProperties: true, allErrors: true });
 const utf8 = new TextDecoder('utf-8', { fatal: true });
-for (const name of ['common', 'listing', 'idea', 'plugin', 'pet']) {
+export const types = ['idea', 'plugin', 'pet', 'theme'];
+for (const name of ['common', 'listing', ...types]) {
   const file = new URL('../schemas/' + name + '.schema.json', import.meta.url);
   ajv.compile(JSON.parse(utf8.decode(readFileSync(file))));
 }
@@ -31,9 +32,9 @@ function bytes(path, limit) {
   return readFileSync(path);
 }
 
-function manifest(dir, type) {
+function manifest(read, type) {
   const file = type + '.json';
-  const data = bytes(join(dir, file), 64 * 1024);
+  const data = read(file, 64 * 1024);
   const value = JSON.parse(utf8.decode(data));
   const validate = ajv.getSchema(type + '.schema.json');
   if (!validate(value)) throw new Error(ajv.errorsText(validate.errors, { dataVar: file }));
@@ -46,7 +47,7 @@ function otherCopy({ defaultLocale, translations }) {
   return translations[other];
 }
 
-function checkIdea(dir, idea) {
+function checkIdea(dir, idea, read) {
   const translated = otherCopy(idea);
   const base = idea.copy;
   assert.deepEqual(
@@ -83,7 +84,7 @@ function checkIdea(dir, idea) {
   const folder = join(dir, 'prompts');
   assert.deepEqual(files(folder), ['en.md', 'zh-CN.md']);
   for (const locale of ['zh-CN', 'en']) {
-    const text = utf8.decode(bytes(join(folder, locale + '.md'), 256 * 1024)).trim();
+    const text = utf8.decode(read('prompts/' + locale + '.md', 256 * 1024)).trim();
     assert(text && text.length <= 64000, locale + ' prompt length must be 1–64000');
     const variables = new Set();
     const rest = text.replace(/\{\{([a-zA-Z][a-zA-Z0-9_]*)\}\}/g, (_, name) => {
@@ -95,7 +96,49 @@ function checkIdea(dir, idea) {
   }
 }
 
-function checkPet(dir, pet) {
+function checkTheme(dir, item, read) {
+  assert.notEqual(item.id, 'official-default', 'Reserved theme id');
+  const names = [
+    ...new Set([item.preview, item.decorations?.chatBottomRight.image].filter(Boolean)),
+  ].sort();
+  const limit = 16 * 1024 * 1024;
+  const archive = { 'theme.json': read('theme.json', 64 * 1024) };
+  if (names.length) {
+    assert.equal(
+      new Set(names.map((name) => name.toLowerCase())).size,
+      names.length,
+      'Asset case collision',
+    );
+    assert.deepEqual(
+      files(join(dir, 'assets')),
+      names.map((name) => basename(name)),
+      'Assets do not match theme.json',
+    );
+    let remaining = limit - archive['theme.json'].length;
+    for (const name of names) {
+      const image = read(name, remaining);
+      assert(
+        image.length >= 33 &&
+          image.subarray(0, 8).equals(Buffer.from('89504e470d0a1a0a', 'hex')) &&
+          image.toString('ascii', 12, 16) === 'IHDR',
+        'Invalid PNG: ' + name,
+      );
+      const width = image.readUInt32BE(16);
+      const height = image.readUInt32BE(20);
+      assert(
+        width && height && Math.max(width, height) <= 8192 && width * height <= 16777216,
+        'Invalid theme dimensions: ' + name,
+      );
+      remaining -= image.length;
+      archive[name] = image;
+    }
+  }
+  const zip = zipSync(archive);
+  assert(zip.length <= limit, 'Theme ZIP exceeds 16 MiB');
+  return zip;
+}
+
+function checkPet(dir, pet, read) {
   const legacy = pet.schemaVersion === 1;
   if (legacy) assert(!pet.sheets && pet.atlas.endsWith('.png'), 'V1 needs one PNG atlas');
   else assert(pet.sheets, 'V2 requires sheets');
@@ -145,10 +188,10 @@ function checkPet(dir, pet) {
   );
 
   const limit = 20 * 1024 * 1024;
-  const archive = { 'pet.json': bytes(join(dir, 'pet.json'), 64 * 1024) };
+  const archive = { 'pet.json': read('pet.json', 64 * 1024) };
   let remaining = limit;
   for (const name of names) {
-    const asset = bytes(join(dir, name), remaining);
+    const asset = read(name, remaining);
     remaining -= asset.length;
     archive[name] = asset;
   }
@@ -157,11 +200,11 @@ function checkPet(dir, pet) {
   return zip;
 }
 
-export async function checkMarketplace(root, host) {
+export async function checkMarketplace(root, host, visit) {
   const totals = {};
   const packageNames = new Set();
   const pluginIds = new Set();
-  for (const type of ['idea', 'plugin', 'pet']) {
+  for (const type of types) {
     const market = type + 's';
     const base = join(root, market);
     totals[market] = 0;
@@ -170,8 +213,14 @@ export async function checkMarketplace(root, host) {
       const dir = join(base, id);
       try {
         const actual = files(dir);
-        const listing = manifest(dir, 'listing');
-        const item = manifest(dir, type);
+        // Index the exact bytes that passed validation, including prompts and artwork.
+        const contents = new Map();
+        function read(name, limit) {
+          if (!contents.has(name)) contents.set(name, bytes(join(dir, name), limit));
+          return contents.get(name);
+        }
+        const listing = manifest(read, 'listing');
+        const item = manifest(read, type);
         assert.equal(item.id, id, 'Directory and manifest id differ');
         assert.equal(
           listing.version !== undefined,
@@ -179,6 +228,11 @@ export async function checkMarketplace(root, host) {
           'Set listing.version for ideas only',
         );
         assert(semver.valid(listing.version ?? item.version), 'Invalid version');
+        assert.equal(
+          listing.descriptions !== undefined,
+          type === 'theme',
+          'Set listing.descriptions for themes only',
+        );
         if (listing.source) {
           const url = new URL(listing.source);
           assert(!url.username && !url.password, 'Credentials in source');
@@ -186,6 +240,7 @@ export async function checkMarketplace(root, host) {
         const expected = ['listing.json', type + '.json'];
         if (type === 'idea' && !item.action) expected.push('prompts');
         if (type === 'pet') expected.push('assets');
+        if (type === 'theme' && (item.preview || item.decorations)) expected.push('assets');
         assert.deepEqual(
           actual,
           expected.sort(),
@@ -194,13 +249,13 @@ export async function checkMarketplace(root, host) {
             ', found ' +
             actual.join(', '),
         );
-        if (type !== 'idea') {
-          otherCopy(item.localization);
+        if (type !== 'idea') otherCopy(item.localization);
+        if (type === 'plugin' || type === 'pet') {
           assert(!pluginIds.has(id), 'Plugin and pet share an id');
           pluginIds.add(id);
         }
         if (type === 'idea') {
-          checkIdea(dir, item);
+          checkIdea(dir, item, read);
           host?.idea(item);
         } else if (type === 'plugin') {
           assert(listing.source, 'Plugin source is required');
@@ -209,10 +264,14 @@ export async function checkMarketplace(root, host) {
           if (item.runtimeApi)
             assert(semver.validRange(item.runtimeApi), 'Invalid runtimeApi range');
           host?.plugin(item);
-        } else {
-          const archive = checkPet(dir, item.pet);
+        } else if (type === 'pet') {
+          const archive = checkPet(dir, item.pet, read);
           await host?.pet(item, archive);
+        } else if (type === 'theme') {
+          const archive = checkTheme(dir, item, read);
+          await host?.theme(item, archive);
         }
+        visit?.(market, listing, item, contents);
         totals[market]++;
       } catch (error) {
         throw new Error(market + '/' + id + ': ' + error.message, { cause: error });

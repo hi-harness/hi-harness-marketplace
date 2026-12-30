@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -14,11 +15,28 @@ function loadPackage(root, name) {
 export async function loadHost(root) {
   const contracts = await loadPackage(root, 'contracts');
   const sdk = await loadPackage(root, 'plugin-sdk');
-  // Inspection never installs. Built-in ID conflicts depend on the target distribution.
+  // Built-in ID conflicts depend on the target distribution.
   const pets = sdk.createManagedPets({ catalog: () => ({ items: [] }) }, root);
   return {
     idea(item) {
       contracts.ideaDefinitionSchema.parse(item);
+    },
+    async theme(item, archive) {
+      contracts.themeSchema.parse(item);
+      // The theme SDK validates imports in a profile. Never write to the host checkout.
+      const dir = mkdtempSync(join(tmpdir(), 'marketplace-theme-'));
+      try {
+        const themes = sdk.createManagedThemes({ reserved: () => false }, dir);
+        const result = await themes.importArchive(
+          { scope: { tenantId: 'test', accountId: 'test' } },
+          archive,
+          null,
+        );
+        assert.equal(result.manifest.id, item.id);
+        assert.equal(result.manifest.version, item.version);
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
     },
     plugin(item) {
       const spec = contracts.pluginPackageSpec(item.packageName + '@' + item.version);

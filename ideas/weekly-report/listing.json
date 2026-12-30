@@ -1,0 +1,9 @@
+{
+  "author": "Hi Harness contributors",
+  "license": "Apache-2.0",
+  "source": "https://github.com/hi-harness/hi-harness/blob/576d3445c3cfd90e621d2a6424af7451f549c298/apps/runtime-service/src/plugins/ideas.ts",
+  "tags": [
+    "work"
+  ],
+  "version": "1.0.0"
+}
